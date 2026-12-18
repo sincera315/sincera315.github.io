@@ -186,6 +186,7 @@
     padding: 0.75rem 1.75rem;
     border-radius: 8px;
     font-weight: 600; font-size: 0.9rem;
+    font-family: 'Space Grotesk', sans-serif;
     text-decoration: none; cursor: pointer;
     transition: all 0.2s; border: none;
   }
@@ -193,6 +194,47 @@
   .btn-primary:hover { opacity: 0.88; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(124,58,237,0.4); }
   .btn-outline { background: transparent; color: var(--azure); border: 1.5px solid rgba(0,114,212,0.4); }
   .btn-outline:hover { background: rgba(0,114,212,0.08); transform: translateY(-2px); }
+
+  /* ── CONTACT MENU ── */
+  .contact-wrap { position: relative; display: inline-block; }
+  .contact-menu {
+    position: absolute; top: calc(100% + 10px); left: 50%;
+    transform: translateX(-50%) translateY(-8px);
+    min-width: 270px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 0.5rem;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 50;
+    text-align: left;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.6);
+  }
+  .contact-menu.open { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
+  .contact-opt {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding: 0.7rem 0.8rem; border-radius: 8px;
+    color: var(--white); text-decoration: none;
+    font-size: 0.9rem; font-weight: 600;
+    transition: background 0.2s;
+    flex: 1;
+  }
+  .contact-opt:hover { background: rgba(124,58,237,0.15); }
+  .contact-opt small { display: block; color: var(--muted); font-size: 0.75rem; font-weight: 400; }
+  .co-icon { font-size: 1.1rem; color: var(--purple-l); }
+  .contact-opt-row { display: flex; align-items: center; gap: 0.25rem; }
+  .copy-btn {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.75rem; font-weight: 600;
+    padding: 0.4rem 0.8rem; margin-right: 0.3rem;
+    border-radius: 99px; cursor: pointer;
+    background: transparent; color: var(--azure-l);
+    border: 1px solid rgba(0,114,212,0.4);
+    transition: all 0.2s;
+  }
+  .copy-btn:hover { background: rgba(0,114,212,0.12); }
+  .copy-btn.copied { color: #fff; background: var(--grad); border-color: transparent; }
 
   /* waveform SVG animation */
   .waveform {
@@ -527,7 +569,24 @@
       <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
       GitHub
     </a>
-    <a href="mailto:sincerer315@gmail.com" class="btn btn-outline">Contact Me</a>
+
+    <!-- Contact Me dropdown: Email + Call/Copy -->
+    <div class="contact-wrap" id="contactWrap">
+      <button type="button" class="btn btn-outline" id="contactBtn" aria-haspopup="true" aria-expanded="false">Contact Me ▾</button>
+      <div class="contact-menu" id="contactMenu" role="menu">
+        <a href="mailto:mahnoormehmood840@gmail.com" class="contact-opt" role="menuitem">
+          <span class="co-icon">✉</span>
+          <span class="co-text">Email<small>mahnoormehmood840@gmail.com</small></span>
+        </a>
+        <div class="contact-opt-row">
+          <a href="tel:+923360490332" class="contact-opt" role="menuitem">
+            <span class="co-icon">✆</span>
+            <span class="co-text">Call<small>0336 0490332</small></span>
+          </a>
+          <button type="button" class="copy-btn" id="copyPhone">Copy</button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- Animated waveform -->
@@ -571,11 +630,11 @@
   <h2 class="section-title reveal">Building AI that<br><span class="grad-text">actually ships.</span></h2>
   <div class="about-grid">
     <div class="about-text reveal">
-      <p>I'm a <span>final-year BS Artificial Intelligence student at NUCES FAST</span>, Islamabad, specialising in Agentic AI systems, audio forensics, and NLP microservices.</p>
+      <p>I'm a <span>BS Artificial Intelligence graduate from NUCES FAST</span>, Islamabad, specialising in Agentic AI systems, audio forensics, and NLP microservices.</p>
       <p>My flagship project <span>AudioGuard</span> uses AASIST3 + XLS-R 300M to detect synthetic audio with Grad-CAM explainability for forensic reporting — research-level work built from the ground up.</p>
       <p>I care about AI that is <span>deployable, explainable, and real</span> — not just academic. Every project I build ships in Docker, with CI/CD and proper APIs.</p>
       <ul class="contact-list">
-        <li><a href="mailto:sincerer315@nu.edu.pk"><span class="icon">✉</span> mahnoormehmood840@gmail.com</a></li>
+        <li><a href="mailto:mahnoormehmood840@gmail.com"><span class="icon">✉</span> mahnoormehmood840@gmail.com</a></li>
         <li><a href="https://github.com/sincera315" target="_blank"><span class="icon">⌂</span> github.com/sincera315</a></li>
         <li><a href="https://linkedin.com/in/mahnoormehmood567" target="_blank"><span class="icon">in</span> linkedin.com/in/mahnoormehmood567</a></li>
         <li><a href="tel:+923360490332"><span class="icon">✆</span> +92-336-0490332</a></li>
@@ -829,7 +888,7 @@
 <!-- FOOTER -->
 <footer>
   <p style="margin-bottom:0.5rem;">Designed & built by <a href="https://github.com/sincera315">Mahnoor Mehmood</a> · Hosted free on <a href="https://pages.github.com">GitHub Pages</a></p>
-  <p style="font-size:0.78rem; margin-top:0.5rem; color:#5a527a;">sincerer315@nu.edu.pk · Islamabad, Pakistan</p>
+  <p style="font-size:0.78rem; margin-top:0.5rem; color:#5a527a;">mahnoormehmood840@gmail.com · Islamabad, Pakistan</p>
 </footer>
 
 <script>
@@ -1052,6 +1111,49 @@ document.querySelectorAll('.cert-tab').forEach(tab => {
     tab.classList.add('active');
     document.getElementById('panel-' + tab.dataset.tab).classList.add('active');
   });
+});
+
+// ── Contact menu (Email / Call / Copy number)
+const contactBtn  = document.getElementById('contactBtn');
+const contactMenu = document.getElementById('contactMenu');
+const copyPhone   = document.getElementById('copyPhone');
+
+contactBtn.addEventListener('click', e => {
+  e.stopPropagation();
+  const open = contactMenu.classList.toggle('open');
+  contactBtn.setAttribute('aria-expanded', open);
+});
+document.addEventListener('click', e => {
+  if (!e.target.closest('#contactWrap')) {
+    contactMenu.classList.remove('open');
+    contactBtn.setAttribute('aria-expanded', 'false');
+  }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    contactMenu.classList.remove('open');
+    contactBtn.setAttribute('aria-expanded', 'false');
+  }
+});
+
+copyPhone.addEventListener('click', async () => {
+  const number = '03360490332';
+  try {
+    await navigator.clipboard.writeText(number);
+  } catch (err) {
+    const t = document.createElement('textarea');
+    t.value = number;
+    document.body.appendChild(t);
+    t.select();
+    document.execCommand('copy');
+    t.remove();
+  }
+  copyPhone.textContent = 'Copied ✓';
+  copyPhone.classList.add('copied');
+  setTimeout(() => {
+    copyPhone.textContent = 'Copy';
+    copyPhone.classList.remove('copied');
+  }, 2000);
 });
 </script>
 </body>
